@@ -1,100 +1,168 @@
-<nav x-data="{ open: false }" class="bg-white border-b border-gray-100">
-    <!-- Primary Navigation Menu -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between h-16">
-            <div class="flex">
-                <!-- Logo -->
-                <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
-                        <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
-                    </a>
-                </div>
+@php
+$user = Auth::user();
+$isAdmin = \App\Models\AdminUser::where('auth_id', $user->id ?? 0)->first();
+$isMitra = \App\Models\MitraUser::where('user_id', $user->id ?? 0)->first();
 
-                <!-- Navigation Links -->
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard') }}
-                    </x-nav-link>
-                </div>
-            </div>
+$activeRole = $role ?? 'konsumen';
+if (!isset($role)) {
+    if ($isAdmin && $isAdmin->role === 'superadmin') $activeRole = 'superadmin';
+    elseif ($isAdmin) $activeRole = 'admin';
+    elseif ($isMitra) $activeRole = 'mitra';
+}
+@endphp
 
-            <!-- Settings Dropdown -->
-            <div class="hidden sm:flex sm:items-center sm:ms-6">
-                <x-dropdown align="right" width="48">
-                    <x-slot name="trigger">
-                        <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
-                            <div>{{ Auth::user()->name }}</div>
+@if($activeRole === 'superadmin')
+    <p x-show="sidebarOpen" class="nav-section">Utama</p>
+    <p x-show="!sidebarOpen" class="nav-section text-center">···</p>
+    
+    <a href="{{ route('superadmin.dashboard') ?? '#' }}" class="nav-item {{ request()->routeIs('superadmin.dashboard') ? 'active' : '' }}">
+        <i data-lucide="layout-dashboard" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Dashboard</span>
+        <span class="tooltip">Dashboard</span>
+    </a>
 
-                            <div class="ms-1">
-                                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                                </svg>
-                            </div>
-                        </button>
-                    </x-slot>
+    <p x-show="sidebarOpen" class="nav-section">Katalog Pariwisata</p>
+    <p x-show="!sidebarOpen" class="nav-section text-center">···</p>
 
-                    <x-slot name="content">
-                        <x-dropdown-link :href="route('profile.edit')">
-                            {{ __('Profile') }}
-                        </x-dropdown-link>
+    <a href="#" class="nav-item">
+        <i data-lucide="map-pinned" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Wisata</span>
+        <span class="tooltip">Wisata</span>
+    </a>
+    <a href="#" class="nav-item">
+        <i data-lucide="utensils-crossed" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Kuliner</span>
+        <span class="tooltip">Kuliner</span>
+    </a>
+    <a href="#" class="nav-item">
+        <i data-lucide="hotel" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Hotel</span>
+        <span class="tooltip">Hotel</span>
+    </a>
+    <a href="#" class="nav-item">
+        <i data-lucide="calendar-days" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Event</span>
+        <span class="tooltip">Event</span>
+    </a>
+    <a href="#" class="nav-item">
+        <i data-lucide="store" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">UMKM</span>
+        <span class="tooltip">UMKM</span>
+    </a>
+    <a href="#" class="nav-item">
+        <i data-lucide="briefcase-business" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Paket Wisata</span>
+        <span class="tooltip">Paket Wisata</span>
+    </a>
 
-                        <!-- Authentication -->
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
+    <p x-show="sidebarOpen" class="nav-section">Transportasi & Layanan</p>
+    <p x-show="!sidebarOpen" class="nav-section text-center">···</p>
 
-                            <x-dropdown-link :href="route('logout')"
-                                    onclick="event.preventDefault();
-                                                this.closest('form').submit();">
-                                {{ __('Log Out') }}
-                            </x-dropdown-link>
-                        </form>
-                    </x-slot>
-                </x-dropdown>
-            </div>
+    <a href="#" class="nav-item">
+        <i data-lucide="car-front" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Rental Mobil</span>
+        <span class="tooltip">Rental Mobil</span>
+    </a>
+    <a href="#" class="nav-item">
+        <i data-lucide="bike" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Rental Motor</span>
+        <span class="tooltip">Rental Motor</span>
+    </a>
+    <a href="#" class="nav-item">
+        <i data-lucide="badge-info" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Tour Guide</span>
+        <span class="tooltip">Tour Guide</span>
+    </a>
 
-            <!-- Hamburger -->
-            <div class="-me-2 flex items-center sm:hidden">
-                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
-                    <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                        <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                        <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </div>
+    <p x-show="sidebarOpen" class="nav-section">Konten & Media</p>
+    <p x-show="!sidebarOpen" class="nav-section text-center">···</p>
 
-    <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
-        <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                {{ __('Dashboard') }}
-            </x-responsive-nav-link>
-        </div>
+    <a href="#" class="nav-item">
+        <i data-lucide="newspaper" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Berita</span>
+        <span class="tooltip">Berita</span>
+    </a>
+    <a href="#" class="nav-item">
+        <i data-lucide="image" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Banner</span>
+        <span class="tooltip">Banner</span>
+    </a>
+    <a href="#" class="nav-item">
+        <i data-lucide="images" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Galeri</span>
+        <span class="tooltip">Galeri</span>
+    </a>
 
-        <!-- Responsive Settings Options -->
-        <div class="pt-4 pb-1 border-t border-gray-200">
-            <div class="px-4">
-                <div class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
-                <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
-            </div>
+    <p x-show="sidebarOpen" class="nav-section">Interaksi & Transaksi</p>
+    <p x-show="!sidebarOpen" class="nav-section text-center">···</p>
 
-            <div class="mt-3 space-y-1">
-                <x-responsive-nav-link :href="route('profile.edit')">
-                    {{ __('Profile') }}
-                </x-responsive-nav-link>
+    <a href="#" class="nav-item">
+        <i data-lucide="message-circle-star" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Review</span>
+        <span class="tooltip">Review</span>
+    </a>
+    <a href="#" class="nav-item">
+        <i data-lucide="ticket" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Tiket</span>
+        <span class="tooltip">Tiket</span>
+    </a>
+    <a href="#" class="nav-item">
+        <i data-lucide="badge-percent" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Promo</span>
+        <span class="tooltip">Promo</span>
+    </a>
 
-                <!-- Authentication -->
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
+    <p x-show="sidebarOpen" class="nav-section">Sistem</p>
+    <p x-show="!sidebarOpen" class="nav-section text-center">···</p>
 
-                    <x-responsive-nav-link :href="route('logout')"
-                            onclick="event.preventDefault();
-                                        this.closest('form').submit();">
-                        {{ __('Log Out') }}
-                    </x-responsive-nav-link>
-                </form>
-            </div>
-        </div>
-    </div>
-</nav>
+    <a href="#" class="nav-item">
+        <i data-lucide="users" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Pengguna</span>
+        <span class="tooltip">Pengguna</span>
+    </a>
+    <a href="#" class="nav-item">
+        <i data-lucide="shield-check" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Role</span>
+        <span class="tooltip">Role</span>
+    </a>
+    <a href="#" class="nav-item">
+        <i data-lucide="key-round" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Permission</span>
+        <span class="tooltip">Permission</span>
+    </a>
+    <a href="#" class="nav-item">
+        <i data-lucide="settings" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Pengaturan</span>
+        <span class="tooltip">Pengaturan</span>
+    </a>
+
+@elseif($activeRole === 'mitra')
+    <p x-show="sidebarOpen" class="nav-section">Utama</p>
+    <a href="{{ route('mitra.dashboard') ?? '#' }}" class="nav-item {{ request()->routeIs('mitra.dashboard') ? 'active' : '' }}">
+        <i data-lucide="layout-dashboard" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Dashboard</span>
+        <span class="tooltip">Dashboard</span>
+    </a>
+    <a href="#" class="nav-item">
+        <i data-lucide="store" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Katalog Saya</span>
+        <span class="tooltip">Katalog Saya</span>
+    </a>
+    <a href="#" class="nav-item">
+        <i data-lucide="ticket" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Pesanan & Tiket</span>
+        <span class="tooltip">Pesanan & Tiket</span>
+    </a>
+@else
+    <p x-show="sidebarOpen" class="nav-section">Utama</p>
+    <a href="{{ route('konsumen.dashboard') ?? '#' }}" class="nav-item {{ request()->routeIs('konsumen.dashboard') ? 'active' : '' }}">
+        <i data-lucide="layout-dashboard" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">Dashboard Saya</span>
+        <span class="tooltip">Dashboard</span>
+    </a>
+    <a href="#" class="nav-item">
+        <i data-lucide="map-pinned" class="w-5 h-5 flex-shrink-0"></i>
+        <span x-show="sidebarOpen" class="truncate">AI Trip Planner</span>
+        <span class="tooltip">Trip Planner</span>
+    </a>
+@endif
